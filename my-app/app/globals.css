@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Mother & Baby Care — Soft Pastel design system */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Primary */
+  --color-pink: #f8dde3;
+  --color-cream: #fff9f2;
+  --color-sage: #a8bfa3;
+  --color-brown: #8c7668;
+
+  /* Supporting */
+  --color-pink-light: #fcecef;
+  --color-sage-light: #eaf0e6;
+  --color-beige: #f2e9df;
+  --color-ink: #554844;
+  --color-ink-soft: #927f78;
+  --color-line: #f0e5e2;
+
+  /* Deeper accents for text, icons and focus rings on pastel fills */
+  --color-pink-deep: #c25b73;
+  --color-sage-deep: #557a50;
+  --color-brown-deep: #6f5b4f;
+
+  /* Chart series (validated for contrast and color-vision deficiency on white) */
+  --color-chart-mother: #d0607a;
+  --color-chart-baby-weight: #3d9b66;
+  --color-chart-baby-height: #8c6bb8;
+
+  --font-sans: var(--font-prompt), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+
+  --shadow-soft: 0 1px 2px rgb(140 118 104 / 0.06), 0 8px 24px -12px rgb(140 118 104 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(140 118 104 / 0.06), 0 16px 32px -16px rgb(140 118 104 / 0.28);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-pink);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

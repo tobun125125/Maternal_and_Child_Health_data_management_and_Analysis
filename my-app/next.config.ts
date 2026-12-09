@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // msnodesqlv8 is a native (ODBC) module: load it with Node's require instead of bundling.
+  serverExternalPackages: ["mssql", "msnodesqlv8"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
